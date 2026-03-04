@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаштараз - Әкімші панелі</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <svg class="icon-scissors" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <circle cx="18" cy="18" r="3"></circle>
+                    <line x1="11" y1="3" x2="6" y2="6"></line>
+                    <line x1="13" y1="21" x2="18" y2="18"></line>
+                    <path d="M9.5 9.5l5 5M14.5 9.5l-5 5"></path>
+                </svg>
+                <h1>Шаштараз</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Басты бет</a></li>
+                <li><a href="admin.html" class="active">Әкімші</a></li>
+                <li><a href="#" onclick="logout()">Шығу</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Әкімші панелі</h1>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('services', event)">Қызметтер</button>
+                <button class="tab-btn" onclick="showTab('masters', event)">Шеберлер</button>
+                <button class="tab-btn" onclick="showTab('bookings', event)">Брондаулар</button>
+            </div>
+
+            <div id="servicesTab" class="admin-tab-content">
+                <h2>Қызметтерді басқару</h2>
+                <button class="btn btn-primary" onclick="showServiceForm(); return false;">Қызмет қосу</button>
+                <div id="servicesList"></div>
+            </div>
+
+            <div id="mastersTab" class="admin-tab-content" style="display: none;">
+                <h2>Шеберлерді басқару</h2>
+                <button class="btn btn-primary" onclick="showMasterForm(); return false;">Шебер қосу</button>
+                <div id="mastersList"></div>
+            </div>
+
+            <div id="bookingsTab" class="admin-tab-content" style="display: none;">
+                <h2>Барлық брондаулар</h2>
+                <div id="bookingsList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Windows -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('serviceModal')">&times;</span>
+            <h2 id="serviceModalTitle">Қызмет қосу</h2>
+            <form id="serviceForm" onsubmit="saveService(event)">
+                <input type="hidden" id="serviceId">
+                <input type="text" id="serviceName" class="form-input" placeholder="Атауы" required>
+                <textarea id="serviceDescription" class="form-input" placeholder="Сипаттама"></textarea>
+                <input type="number" id="servicePrice" class="form-input" placeholder="Бағасы" step="0.01" required>
+                <input type="number" id="serviceDuration" class="form-input" placeholder="Ұзақтығы (минут)" required>
+                <input type="url" id="servicePhotoUrl" class="form-input" placeholder="Фото URL (міндетті емес)">
+                <button type="submit" class="btn btn-primary">Сақтау</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="masterModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('masterModal')">&times;</span>
+            <h2 id="masterModalTitle">Шебер қосу</h2>
+            <form id="masterForm" onsubmit="saveMaster(event)">
+                <input type="hidden" id="masterId">
+                <input type="text" id="masterFirstName" class="form-input" placeholder="Аты" required>
+                <input type="text" id="masterLastName" class="form-input" placeholder="Тегі" required>
+                <input type="email" id="masterEmail" class="form-input" placeholder="Электрондық пошта" required>
+                <input type="tel" id="masterPhone" class="form-input" placeholder="Телефон" required>
+                <input type="password" id="masterPassword" class="form-input" placeholder="Құпия сөз (жаңа шеберлер үшін міндетті)">
+                <input type="text" id="masterSpecialization" class="form-input" placeholder="Мамандығы">
+                <textarea id="masterBio" class="form-input" placeholder="Биография"></textarea>
+                <textarea id="masterDescription" class="form-input" placeholder="Сипаттама (міндетті емес)"></textarea>
+                <input type="text" id="masterSkills" class="form-input" placeholder="Дағдылар (үтірмен бөлінген)">
+                <input type="url" id="masterPhotoUrl" class="form-input" placeholder="Фото URL (міндетті емес)">
+                <input type="number" id="masterExperience" class="form-input" placeholder="Тәжірибе (жыл)">
+                <button type="submit" class="btn btn-primary">Сақтау</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Шаштараз. Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
+
+

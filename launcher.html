@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Shop — Запуск</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #eee;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .sub {
+            color: #aaa;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        .btn-launch {
+            display: inline-block;
+            padding: 18px 48px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #e94560 0%, #c73e54 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-launch:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(233, 69, 96, 0.5);
+        }
+        .btn-launch:active {
+            transform: translateY(0);
+        }
+        .hint {
+            margin-top: 2rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #bbb;
+            max-width: 420px;
+            text-align: center;
+        }
+        .hint strong { color: #e94560; }
+    </style>
+</head>
+<body>
+    <h1>Шаштараз — Barber Shop</h1>
+    <p class="sub">Запуск сайта одним кликом</p>
+    <a href="http://localhost:8000" target="_blank" class="btn-launch" id="btn">Открыть сайт</a>
+    <p class="hint">
+        <strong>Через Docker:</strong> запустите <strong>«Запуск через Docker.bat»</strong> — поднимется PostgreSQL, Backend и откроется окно с Frontend.<br><br>
+        <strong>Без Docker:</strong> запустите <strong>«Запуск Barber Shop.bat»</strong> — Backend (SQLite) и Frontend запустятся на этом компьютере.<br><br>
+        После запуска нажмите кнопку выше или откройте <strong>http://localhost:8000</strong>. Если «отказано в подключении» — подождите 10 сек и обновите страницу (F5).
+    </p>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаштараз - Шеберлер</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <svg class="icon-scissors" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <circle cx="18" cy="18" r="3"></circle>
+                    <line x1="11" y1="3" x2="6" y2="6"></line>
+                    <line x1="13" y1="21" x2="18" y2="18"></line>
+                    <path d="M9.5 9.5l5 5M14.5 9.5l-5 5"></path>
+                </svg>
+                <h1>Шаштараз</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Басты бет</a></li>
+                <li><a href="services.html">Қызметтер</a></li>
+                <li><a href="masters.html" class="active">Шеберлер</a></li>
+                <li><a href="booking.html">Брондау</a></li>
+                <li><a href="contacts.html">Байланыс</a></li>
+                <li><a href="login.html" id="loginLink">Кіру</a></li>
+                <li><a href="profile.html" id="profileLink" style="display: none;">Профиль</a></li>
+                <li><a href="admin.html" id="adminLink" style="display: none;">Әкімші</a></li>
+                <li><a href="#" id="logoutLink" style="display: none;" onclick="logout()">Шығу</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Біздің шеберлер</h1>
+            <p>Өз саласындағы кәсіби мамандар</p>
+        </div>
+    </section>
+
+    <section class="masters-section">
+        <div class="container">
+            <div class="masters-grid" id="mastersGrid">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Шаштараз. Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/masters.js"></script>
+</body>
+</html>
+
+
